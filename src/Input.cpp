@@ -3,6 +3,7 @@
 #include <stdexcept>
 #include <string>
 #include "../include/Format.h"
+#include <limits>
 
 template<>
 double getNumber(std::string prompt, std::pair<double, double> range)
@@ -169,4 +170,17 @@ char getChar(std::string prompt, bool allowSpace, bool allowEmpty)
 
         return trimmed[0];
     }
+}
+
+void waitForEnter() {
+    std::cin.clear();
+
+    if (std::cin.rdbuf()->in_avail() > 0) {
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+    }
+
+    std::cout << "Press Enter to continue..." << std::endl;
+
+    std::string dummy;
+    std::getline(std::cin, dummy);
 }
