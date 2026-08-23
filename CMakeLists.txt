@@ -4,9 +4,16 @@ project(CashierSystem VERSION 0.1.0 LANGUAGES C CXX)
 
 set(SOURCES
     main.cpp
+    src/Category.cpp
+    src/Input.cpp
+    src/Format.cpp
 )
 
 set(Headers
+    include/Product.h
+    include/Category.h
+    include/Format.h
+    include/Input.h
 )
 
 add_executable(CashierSystem ${SOURCES} ${Headers})
