@@ -1,7 +1,13 @@
 #pragma once
 #include <string>
+#include <string_view>
+#include <vector>
 constexpr int PromptWidth = 25;
 
-std::string formatPrompt(std::string prompt);
+std::string formatPrompt(std::string_view prompt);
 
-std::string formatError(std::string error);
+std::string formatError(std::string_view error);
+
+std::string formatMessage(std::string_view message);
+
+std::string formatTable(const std::vector<std::vector<std::string_view>>& tableElements, bool seperateEachRow = false, char verticalSeperator = '|', char horizontalSeperator = '-', char collisionSeperator = '+');
