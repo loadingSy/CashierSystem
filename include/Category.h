@@ -18,7 +18,7 @@ class CategoriesManager
     
     public:
         void promptAddCategory();
-        bool addCategory(int id, std::string name, double taxPercent);
+        bool addCategory(std::string name, double taxPercent);
         bool removeCategory(int id);
         void promptRemoveCategory();
         void viewCategories();

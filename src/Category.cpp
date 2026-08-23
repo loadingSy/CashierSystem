@@ -1,5 +1,8 @@
 #include "../include/Category.h"
 #include <iostream>
+#include <string>
+#include <string_view>
+#include <vector>
 #include "../include/Input.h"
 #include "../include/Format.h"
 
@@ -7,16 +10,24 @@ void CategoriesManager::promptAddCategory()
 {
     std::cout << "--Add Category--\n\n";
     std::string name = getString("Enter Category name", {0,15}, true, false);
-    double taxPercent = getNumber<double>("Enter tax percentage 0-100");
+    double taxPercent = getNumber<double>("Enter tax percentage 0-100", {0,100});
     Category newCategory {name, nextId, taxPercent};
+    while (currentCategories.find(nextId) != currentCategories.end()) 
+    {
+        nextId++;
+    }
     currentCategories[nextId] = newCategory;
     nextId++;
 }
 
-bool CategoriesManager::addCategory(int id, std::string name, double taxPercent)
+bool CategoriesManager::addCategory(std::string name, double taxPercent)
 {
-    if(currentCategories.find(id) != currentCategories.end()) return false;
-    currentCategories[id] = {name,id,taxPercent};
+    while (currentCategories.find(nextId) != currentCategories.end()) 
+    {
+        nextId++;
+    }
+    currentCategories[nextId] = {name,nextId,taxPercent};
+    nextId++;
     return true;
 }
 
@@ -47,7 +58,12 @@ void CategoriesManager::promptRemoveCategory()
 
 void CategoriesManager::viewCategories()
 {
-    for(auto &category : currentCategories)
+    std::vector<std::vector<std::string>> table;
+    
+    table.push_back({"Id", "Name", "Tax %"});
+    for(auto &[id, cat] : currentCategories)
     {
+        table.push_back({std::to_string(id), cat.name, std::to_string(cat.taxPercent)});
     }
+    std::cout << formatTable(table);
 }
