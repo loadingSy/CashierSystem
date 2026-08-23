@@ -39,7 +39,15 @@ void CategoriesManager::promptRemoveCategory()
             std::cout << formatError("Category not found");
             continue;
         }
+        currentCategories.erase(id);
+        std::cout << formatMessage("Category deleted successfully");
+        break;
     }
-    
-    nextId++;
+}
+
+void CategoriesManager::viewCategories()
+{
+    for(auto &category : currentCategories)
+    {
+    }
 }

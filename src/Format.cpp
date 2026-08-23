@@ -39,7 +39,7 @@ std::string center(const char& text, int width, char filler = ' ') {
 std::string formatPrompt(std::string_view prompt)
 {
     std::stringstream ss;
-    ss << std::left << std::setw(PromptWidth) << "\u2838" << prompt << ":";
+    ss << std::left << std::setw(PromptWidth) << ("-" + std::string{prompt} + ":" ) << "-|";
     return ss.str();
 }
 
@@ -58,6 +58,46 @@ std::string formatMessage(std::string_view message)
 }
 
 std::string formatTable(const std::vector<std::vector<std::string_view>>& tableElements, bool seperateEachRow, char verticalSeperator, char horizontalSeperator, char collisionSeperator)
+{
+    std::stringstream ss;
+    std::vector<int> maxWidth(tableElements[0].size(),0);
+    //rows
+    for(int row = 0; row < tableElements.size(); row++)
+    {
+        //columns
+        for(int column = 0; column < tableElements[row].size(); column++)
+        {
+            if(tableElements[row][column].length() > maxWidth[column]) maxWidth[column] = tableElements[row][column].length();
+        }
+    }
+
+    for(int row = 0; row < tableElements.size(); row++)
+    {
+
+        int length = 0;
+        for(int column = 0; column < tableElements[row].size(); column++)
+        {
+            length += maxWidth[column] + tableElements[row][column].length() + 3;
+            ss << std::left << center(tableElements[row][column], maxWidth[column]);
+            ss << std::left << center(verticalSeperator, 3, ' ');
+
+        }
+        ss << '\n';
+        if(seperateEachRow || row == 0)
+        {
+            for(int i = 0; i < tableElements[0].size(); i++)
+            {
+                ss << center(horizontalSeperator, maxWidth[i], horizontalSeperator);
+                ss << center(collisionSeperator, 3, '-');
+            }
+            ss << '\n';
+        }
+        
+    }
+    return ss.str();
+}
+
+std::string formatTable(const std::vector<std::vector<std::string>>& tableElements, bool seperateEachRow, char verticalSeperator, char horizontalSeperator, char collisionSeperator)
 {
     std::stringstream ss;
     std::vector<int> maxWidth(tableElements[0].size(),0);
