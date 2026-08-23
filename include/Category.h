@@ -13,12 +13,14 @@ struct Category
 class CategoriesManager 
 {
     private:
-        std::unordered_map<int, Category> categories;
+        std::unordered_map<int, Category> currentCategories;
         int nextId = 1;
     
     public:
-        void addCategory(int id);
-        void removeCategory(int id);
+        void promptAddCategory();
+        bool addCategory(int id, std::string name, double taxPercent);
+        bool removeCategory(int id);
+        void promptRemoveCategory();
         void viewCategories();
         std::string getCategoryName(int id);
         double getCategoryTaxPercentage(int id);
