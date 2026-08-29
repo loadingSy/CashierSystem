@@ -23,6 +23,7 @@ bool CategoriesManager::removeCategory(int id)
 
 bool CategoriesManager::removeCategory(std::string name)
 {
+    sToLower(name);
     int id = getIdFromName(name);
     if(id == -1) return false;
     currentCategories.erase(id);
