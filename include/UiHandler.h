@@ -1,9 +1,15 @@
 #pragma once
-#include "../include/Category.h"
+#include "../include/SystemManager.h"
 
 
-void promptAddCategory(CategoriesManager &catMan);
+void promptAddCategory(SystemManager &ssManager);
 
-void promptRemoveCategory(CategoriesManager &catMan);
+void promptRemoveCategory(SystemManager &ssManager);
 
-void viewCategories(CategoriesManager &catMan);
+void viewCategories(SystemManager &ssManager);
+
+void promptAddProduct(SystemManager &ssManager);
+
+void promptRemoveProduct(SystemManager &ssManager);
+
+void viewProducts(SystemManager &ssManager);
