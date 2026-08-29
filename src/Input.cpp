@@ -38,7 +38,7 @@ double getNumber(std::string prompt, std::pair<double, double> range)
             continue;
         }
 
-        if (value < range.first || value > range.second)
+        if (range != std::pair{0.0,0.0} && (value < range.first || value > range.second))
         {
             std::cout << formatError("Value must be between " + std::to_string(range.first) + " and " + std::to_string(range.second));
             continue;
@@ -82,7 +82,7 @@ int getNumber(std::string prompt, std::pair<int, int> range)
             continue;
         }
 
-        if (value < range.first || value > range.second)
+        if (range != std::pair{0,0} && (value < range.first || value > range.second))
         {
             std::cout << formatError("Value must be between " + std::to_string(range.first) + " and " + std::to_string(range.second));
             continue;
@@ -111,13 +111,14 @@ std::string getString(std::string prompt, std::pair<int, int> length, bool allow
         size_t start = input.find_first_not_of("\t\n\r");
         if(start == std::string::npos) continue;
         size_t end = input.find_last_not_of("\t\r\n");
-        prompt = prompt.substr(start, end-start+1);
+        input = input.substr(start, end-start+1);
 
         if(std::cin.eof()) throw std::runtime_error("User canceled input");
 
         if(!allowSpace && input.find(' ') != std::string::npos)
         {
             std::cout << formatError("Spaces not allowed");
+            continue;
         }
 
         if (length != std::pair{0,0} && (input.length() > length.second || input.length() < length.first)) 
