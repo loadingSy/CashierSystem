@@ -9,6 +9,9 @@ set(SOURCES
     src/Category.cpp
     src/Input.cpp
     src/Format.cpp
+    src/Product.cpp
+    src/UiHandler.cpp
+    src/SystemManager.cpp
 )
 
 set(Headers
@@ -16,6 +19,8 @@ set(Headers
     include/Category.h
     include/Format.h
     include/Input.h
+    include/UiHandler.h
+    include/SystemManager.h
 )
 
 add_executable(CashierSystem ${SOURCES} ${Headers})
