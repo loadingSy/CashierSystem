@@ -1,4 +1,5 @@
 #include "../include/Format.h"
+#include <cctype>
 #include <iomanip>
 #include <ios>
 #include <iostream>
@@ -53,13 +54,14 @@ std::string formatError(std::string_view error)
 std::string formatMessage(std::string_view message)
 {
     std::stringstream ss;
-    ss << std::left << std::setw(PromptWidth) << "-" << message << '\n';
+    ss << std::left << std::setw(PromptWidth) << (std::string{"-"} + std::string{message}) << '\n';
     return ss.str();
 }
 
 std::string formatTable(const std::vector<std::vector<std::string_view>>& tableElements, bool seperateEachRow, char verticalSeperator, char horizontalSeperator, char collisionSeperator)
 {
-    std::stringstream ss;
+    // {
+        std::stringstream ss;
     std::vector<int> maxWidth(tableElements[0].size(),0);
     //rows
     for(int row = 0; row < tableElements.size(); row++)
@@ -94,6 +96,13 @@ std::string formatTable(const std::vector<std::vector<std::string_view>>& tableE
         }
         
     }
+    // }
+
+    // std::stringstream ss;
+
+
+
+
     return ss.str();
 }
 
@@ -135,4 +144,22 @@ std::string formatTable(const std::vector<std::vector<std::string>>& tableElemen
         
     }
     return ss.str();
+}
+
+
+void sToLower(std::string &str)
+{
+    for(int i = 0; i < str.length(); i++)
+    {
+        str[i] = std::tolower(str[i]);
+    }
+}
+
+void sToTitleCase(std::string &str)
+{
+    for(int i = 1; i < str.length(); i++)
+    {
+        str[i] = std::tolower(str[i]);
+    }
+    str[0] = std::toupper(str[0]);
 }

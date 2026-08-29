@@ -13,3 +13,6 @@ std::string formatMessage(std::string_view message);
 
 std::string formatTable(const std::vector<std::vector<std::string_view>>& tableElements, bool seperateEachRow = false, char verticalSeperator = '|', char horizontalSeperator = '-', char collisionSeperator = '+');
 std::string formatTable(const std::vector<std::vector<std::string>>& tableElements, bool seperateEachRow = false, char verticalSeperator = '|', char horizontalSeperator = '-', char collisionSeperator = '+');
+
+void sToLower(std::string &str);
+void sToTitleCase(std::string &str);
