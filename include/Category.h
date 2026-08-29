@@ -26,6 +26,11 @@ class CategoriesManager
 
 
         //getters----
+        bool containsCategory(int id) const
+        {
+            if(currentCategories.find(id) == currentCategories.end()) return false;
+            return true;
+        }
         std::string getCategoryName(int id) const;
         const std::unordered_map<int, Category> &getCurrentCategories()
         const{
