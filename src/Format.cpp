@@ -47,7 +47,7 @@ std::string formatPrompt(std::string_view prompt)
 std::string formatError(std::string_view error)
 {
     std::stringstream ss;
-    ss << std::left << std::setw(PromptWidth) << "\u26A0" << error << '\n';
+    ss << std::left << std::setw(PromptWidth) << ("\u26A0" + std::string{error}) << '\n';
     return ss.str();
 }
 
@@ -162,4 +162,13 @@ void sToTitleCase(std::string &str)
         str[i] = std::tolower(str[i]);
     }
     str[0] = std::toupper(str[0]);
+}
+
+std::string trimStringWs(std::string str)
+{
+    size_t start = str.find_first_not_of("\t\n\r");
+    if(start == std::string::npos) return "";
+    size_t end = str.find_last_not_of("\t\r\n");
+    str = str.substr(start, end-start+1);
+    return str;
 }

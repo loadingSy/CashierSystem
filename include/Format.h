@@ -16,3 +16,5 @@ std::string formatTable(const std::vector<std::vector<std::string>>& tableElemen
 
 void sToLower(std::string &str);
 void sToTitleCase(std::string &str);
+
+std::string trimStringWs(std::string str);
