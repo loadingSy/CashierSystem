@@ -14,14 +14,31 @@ class CategoriesManager
 {
     private:
         std::unordered_map<int, Category> currentCategories;
+        std::unordered_map<std::string, int> nameToId;
         int nextId = 1;
     
     public:
-        void promptAddCategory();
+        //setters----
         bool addCategory(std::string name, double taxPercent);
         bool removeCategory(int id);
-        void promptRemoveCategory();
-        void viewCategories();
-        std::string getCategoryName(int id);
-        double getCategoryTaxPercentage(int id);
+        bool removeCategory(std::string name);
+        
+
+
+        //getters----
+        std::string getCategoryName(int id) const;
+        const std::unordered_map<int, Category> &getCurrentCategories()
+        const{
+            return currentCategories;
+        }
+        int getIdFromName(const std::string &str) const
+        {
+            auto id = nameToId.find(str);
+            if(id != nameToId.end())
+            {
+                return id->second;
+            }
+            return -1;
+        }
+        double getCategoryTaxPercentage(int id) const;
 };
